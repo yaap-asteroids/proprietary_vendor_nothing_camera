@@ -1,0 +1,20 @@
+# Nothing Camera
+system_ext/priv-app/NTCamera/NTCamera.apk;EXTRACT_ONLY|8ca1c7afb3154d57f0d879520e69f4091ac9a441|5d3a69b33738e9aab66f8c5bb42e3dfec8952723
+system_ext/etc/permissions/privapp-permissions-NTCamera.xml
+system/etc/sysconfig/nothing-hiddenapi-package-allowlist.xml
+system_ext/lib64/libofflineproc_jni.so
+
+# Nothing Camera algorithm service
+vendor/bin/hw/vendor.noth.hardware.camera-service
+vendor/etc/init/vendor.noth.hardware.camera-service.rc
+vendor/etc/vintf/manifest/vendor.noth.hardware.camera-service-v1.xml:vendor/etc/vintf/manifest/vendor.noth.hardware.camera-service.xml
+vendor/lib64/vendor.noth.hardware.camera-V1-ndk.so
+vendor/lib64/vendor.noth.hardware.camera-service-impl.so
+
+# Watermark fonts (libntcamskia)
+vendor/etc/camera/NdotFont/Ndot-55.otf
+vendor/etc/camera/Robotofont/Roboto-55.ttf
+vendor/etc/camera/SansCJKFont/NotoSansCJK.ttc
+vendor/lib64/libcameradecision.so
+vendor/lib64/libQnnHtpV73Stub.so
+system/lib64/libcamera_client.so:system_ext/lib64/libntcam_client.so

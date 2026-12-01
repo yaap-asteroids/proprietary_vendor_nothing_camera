@@ -1,0 +1,58 @@
+//
+// SPDX-FileCopyrightText: Paranoid Android
+// SPDX-License-Identifier: Apache-2.0
+//
+
+python_binary_host {
+    name: "ntcamera-device-fixup",
+    main: "patch_ntcamera.py",
+    srcs: ["patch_ntcamera.py"],
+}
+
+soong_config_module_type {
+    name: "ntcamera_device_genrule",
+    module_type: "genrule",
+    config_namespace: "nothing_camera",
+    bool_variables: ["asteroids"],
+    properties: ["cmd"],
+}
+
+ntcamera_device_genrule {
+    name: "NTCameraDeviceApk",
+    srcs: ["NTCamera.apk", "libarcsoft_dehaze.so"],
+    tools: ["ntcamera-device-fixup"],
+    out: ["NTCamera-patched.apk"],
+    soong_config_variables: {
+        asteroids: {
+            cmd: "$(location ntcamera-device-fixup) $(location NTCamera.apk) $(out) $(location libarcsoft_dehaze.so)",
+            conditions_default: {
+                cmd: "cp $(location NTCamera.apk) $(out)",
+            },
+        },
+    },
+}
+
+// Skip build-time dexpreopt: Android 17 dex2oat aborts on R8-obfuscated Compose interfaces.
+android_app_import {
+    name: "NTCamera",
+    owner: "nothing",
+    apk: ":NTCameraDeviceApk",
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+    system_ext_specific: true,
+    overrides: [
+        "Aperture",
+        "Camera2",
+    ],
+    optional_uses_libs: [
+        "com.nothing.dynamiccolor",
+        "androidx.window.extensions",
+        "androidx.window.sidecar",
+    ],
+    required: [
+        "libofflineproc_jni",
+    ],
+}
