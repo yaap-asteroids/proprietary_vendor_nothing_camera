@@ -1,0 +1,15 @@
+//
+// SPDX-FileCopyrightText: Paranoid Android
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Needed by the camera provider and vendor.noth.hardware.camera-service
+cc_library_shared {
+    name: "libcamera_identity_shim",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["camera_identity_shim.cpp"],
+    shared_libs: ["libdl"],
+    // Take priority over libc for every library in the process, including dlopen()ed ones.
+    ldflags: ["-Wl,-z,global"],
+}

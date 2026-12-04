@@ -213,6 +213,7 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/hw/vendor.noth.hardware.camera-service",
             ],
             shared_libs: [
+                "libcamera_identity_shim",
                 "libc++",
                 "libcutils",
                 "liblog",
