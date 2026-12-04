@@ -16,6 +16,7 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/libofflineproc_jni.so': blob_fixup()
         .replace_needed('libcamera_client.so', 'libntcam_client.so'),
     'system_ext/lib64/libntcam_client.so': blob_fixup()
+        .add_needed('libgui_shim.so')
         .fix_soname(),
     'vendor/etc/init/vendor.noth.hardware.camera-service.rc': blob_fixup()
         .regex_replace(r'\n\s*task_profiles NtCamAlgoCapacity', ''),
