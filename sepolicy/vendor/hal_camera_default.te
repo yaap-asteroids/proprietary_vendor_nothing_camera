@@ -57,3 +57,5 @@ get_prop(hal_camera_default, vendor_adsprpc_prop);
 
 # Suspend control used by the algorithm service while a capture pipeline runs
 wakelock_use(vendor_hal_noth_camera_server)
+
+get_prop(hal_camera_default, vendor_soc_id_prop)
